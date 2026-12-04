@@ -10,6 +10,7 @@
 		02237A99711CE41430CDA621 /* ldebug.c in Sources */ = {isa = PBXBuildFile; fileRef = 676C240F9232382D06F9AFE7 /* ldebug.c */; };
 		039FCFD517876704CA9C1415 /* ltable.c in Sources */ = {isa = PBXBuildFile; fileRef = 034BB468F17304BE817D4582 /* ltable.c */; };
 		043C4A54A7DF441E89D07857 /* lbaselib.c in Sources */ = {isa = PBXBuildFile; fileRef = 81EF157F91147A7CC565BB23 /* lbaselib.c */; };
+		069BFC91265EB9498A214B88 /* BluetoothSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B7A59761F02E805BCAE59C6 /* BluetoothSettingsTests.swift */; };
 		0DA355B2D5FEC5A0E1999D84 /* lzio.c in Sources */ = {isa = PBXBuildFile; fileRef = 73AA1B08043F6B3C93A2B28D /* lzio.c */; };
 		12C9140935C52CB03BBEF1F8 /* LICENSE.html in Resources */ = {isa = PBXBuildFile; fileRef = 337DD7D249A19D6706527B4B /* LICENSE.html */; };
 		1459CBA74F6A2CC5C33E6DF1 /* Protocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7185ABA55ABF001F566F64A6 /* Protocol.swift */; };
@@ -31,6 +32,7 @@
 		75ABBD8AD35ACA663CE642C9 /* ldump.c in Sources */ = {isa = PBXBuildFile; fileRef = E440294F48A72C5AD83EB7FE /* ldump.c */; };
 		7BDF7D9B3F49E6FB733DCDD0 /* lparser.c in Sources */ = {isa = PBXBuildFile; fileRef = D66852DE2E871177BF0ED449 /* lparser.c */; };
 		7D2323C4E40E76D355402E14 /* lgc.c in Sources */ = {isa = PBXBuildFile; fileRef = 4EE737DC7DD93D7688E41EAC /* lgc.c */; };
+		90C64A47F58083F7FA271A76 /* MemoryUsageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC42A9134B00F4EA48007EEE /* MemoryUsageView.swift */; };
 		94132D346A42EFC2778DF78B /* LightPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93D4EC7916F6CFB71BC84BF /* LightPalette.swift */; };
 		94E849748A0349F4956618D5 /* lstring.c in Sources */ = {isa = PBXBuildFile; fileRef = B022284564DA75D6C464F7D1 /* lstring.c */; };
 		A4660D4C992C5A0435F56C97 /* lapi.c in Sources */ = {isa = PBXBuildFile; fileRef = 564938580423CA9E2E061415 /* lapi.c */; };
@@ -39,6 +41,7 @@
 		A7B2F05EFF2DC05581E973B0 /* lutf8lib.c in Sources */ = {isa = PBXBuildFile; fileRef = D8A2FCA8688093E174981451 /* lutf8lib.c */; };
 		ACD6933146FFA0786F6D533E /* AnimationRuntime.c in Sources */ = {isa = PBXBuildFile; fileRef = 6C4CC4EF5D25FB32DEFE7AD6 /* AnimationRuntime.c */; };
 		B01A70BDAD0F2A9056663AA0 /* lcode.c in Sources */ = {isa = PBXBuildFile; fileRef = CE039FA569D6FD5EEA6E1CBF /* lcode.c */; };
+		B19C068BA5F47072E3A7CEFA /* MemoryUsageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9D0AC940774032C79D3EAC /* MemoryUsageTests.swift */; };
 		B34782E919D709449F7EB5F1 /* ActionToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425482EF6B81CC5D3448E45E /* ActionToast.swift */; };
 		BBBA4BA83886B15EA6DCD508 /* lopcodes.c in Sources */ = {isa = PBXBuildFile; fileRef = FE8FD2E8B3BF344B027F2E4B /* lopcodes.c */; };
 		C9F0626178F7F0C661BEE348 /* llex.c in Sources */ = {isa = PBXBuildFile; fileRef = D7945C37CAA049A9F36B82A7 /* llex.c */; };
@@ -74,6 +77,7 @@
 		220AD877400BA9B33F8F9A93 /* lmem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = lmem.c; sourceTree = "<group>"; };
 		2315EEFCF5FCD15B93C217C1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		23915A95E2A6701745591256 /* lauxlib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lauxlib.h; sourceTree = "<group>"; };
+		2B7A59761F02E805BCAE59C6 /* BluetoothSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothSettingsTests.swift; sourceTree = "<group>"; };
 		337DD7D249A19D6706527B4B /* LICENSE.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = LICENSE.html; sourceTree = "<group>"; };
 		33D615100F9B2FB28089597F /* lapi.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lapi.h; sourceTree = "<group>"; };
 		3A6414CA5C02827F448C3F31 /* lundump.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lundump.h; sourceTree = "<group>"; };
@@ -118,6 +122,8 @@
 		B022284564DA75D6C464F7D1 /* lstring.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = lstring.c; sourceTree = "<group>"; };
 		B93D4EC7916F6CFB71BC84BF /* LightPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightPalette.swift; sourceTree = "<group>"; };
 		BA6453DB4AC12641CAE0791A /* lualib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lualib.h; sourceTree = "<group>"; };
+		BC42A9134B00F4EA48007EEE /* MemoryUsageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryUsageView.swift; sourceTree = "<group>"; };
+		BE9D0AC940774032C79D3EAC /* MemoryUsageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryUsageTests.swift; sourceTree = "<group>"; };
 		C25E3831989A1704764BFE7F /* ldo.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ldo.c; sourceTree = "<group>"; };
 		C632AD640BBFDC6E085F6074 /* lopcodes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lopcodes.h; sourceTree = "<group>"; };
 		C6BFB4E4E04A6858BBE209B5 /* AnimationPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationPreview.swift; sourceTree = "<group>"; };
@@ -228,6 +234,8 @@
 		2C05FE2FBC6AC9024D51FA94 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
+				2B7A59761F02E805BCAE59C6 /* BluetoothSettingsTests.swift */,
+				BE9D0AC940774032C79D3EAC /* MemoryUsageTests.swift */,
 				44EFDE9FE4CCB35799C69816 /* SavedLibraryTests.swift */,
 				44BE059885F79B2E485CD2C6 /* StoreScreenshots.swift */,
 			);
@@ -258,6 +266,7 @@
 				B93D4EC7916F6CFB71BC84BF /* LightPalette.swift */,
 				8FBA8AD8820172CD3A6A2B91 /* Luxio-Bridging-Header.h */,
 				FE14CC964F0ECC58ECE028CE /* LuxioApp.swift */,
+				BC42A9134B00F4EA48007EEE /* MemoryUsageView.swift */,
 				D8AE88F9C29F6942AD9A999B /* Presets.swift */,
 				F28513FE6A010B06DC9EC1E8 /* PrivacyInfo.xcprivacy */,
 				7185ABA55ABF001F566F64A6 /* Protocol.swift */,
@@ -365,6 +374,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				069BFC91265EB9498A214B88 /* BluetoothSettingsTests.swift in Sources */,
+				B19C068BA5F47072E3A7CEFA /* MemoryUsageTests.swift in Sources */,
 				2CB5B27B6685EF59D4B441AD /* SavedLibraryTests.swift in Sources */,
 				E71F0A53CFE86A8DE472C5D6 /* StoreScreenshots.swift in Sources */,
 			);
@@ -384,6 +395,7 @@
 				D50B8F40A79E10843F9933B1 /* InteractiveBackGesture.swift in Sources */,
 				94132D346A42EFC2778DF78B /* LightPalette.swift in Sources */,
 				5B660AD1EAA416495EC2AD44 /* LuxioApp.swift in Sources */,
+				90C64A47F58083F7FA271A76 /* MemoryUsageView.swift in Sources */,
 				A6AA7DB9D8F06F2E4D165AB9 /* Presets.swift in Sources */,
 				1459CBA74F6A2CC5C33E6DF1 /* Protocol.swift in Sources */,
 				165F0C95803679DDACC1FF38 /* SimulatorDevice.swift in Sources */,
@@ -503,16 +515,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 65;
+				CURRENT_PROJECT_VERSION = 72;
 				INFOPLIST_FILE = Luxio/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = lighting.luxio;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Luxio/Luxio-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -540,16 +552,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 65;
+				CURRENT_PROJECT_VERSION = 72;
 				INFOPLIST_FILE = Luxio/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = lighting.luxio;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Luxio/Luxio-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

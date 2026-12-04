@@ -21,6 +21,7 @@ export const configSchema = z.object({
   channel: z.number().int().min(0).max(100),
   wifi: z.object({ enabled: z.boolean() }).nullish(),
   matter: z.object({ enabled: z.boolean() }).nullish(),
+  bluetooth: z.object({ enabled: z.boolean() }).nullish(),
   button: z.object({ enabled: z.boolean(), gpio: z.number().int().min(0).max(61), press: z.union([z.literal(0), z.literal(1)]) }).nullish(),
   relay: z.object({ enabled: z.boolean(), gpio: z.number().int().min(0).max(61), inverted: z.boolean() }).nullish(),
 });
@@ -35,9 +36,10 @@ export type Config = z.infer<typeof configSchema>;
 export type Script = { preview?: Color[]; id: string; name: string; source: string; mode?: number; parameters?: AnimationParameter[] };
 export interface WifiNetwork { ssid: string; rssi: number; passwordRequired: boolean }
 export interface State { supportedStripTypes?: string[]; matterDisabled?: boolean; animationRevision?: number; animationPreview?: Color[]; deviceId: string; build: number; config: Config; brightness: number; on: boolean; color: Color; activeScriptId: string; lanIp: string; mode?: number; activeGradientId?: string; gradient?: Gradient; activeColorId?: string; scriptName?: string; parameters?: AnimationParameter[] }
-export interface Request { id: number; operation: number; color?: Color; brightness?: number; on?: boolean; config?: Config; wifi?: { ssid: string; password: string }; script?: Script; scriptId?: string; scriptOffset?: number; gradient?: Gradient; gradientId?: string; gradientOffset?: number; savedColor?: SavedColor; colorId?: string; colorOffset?: number; parameters?: AnimationParameter[] }
+export interface Request { configPreview?: boolean; id: number; operation: number; color?: Color; brightness?: number; on?: boolean; config?: Config; wifi?: { ssid: string; password: string }; script?: Script; scriptId?: string; scriptOffset?: number; gradient?: Gradient; gradientId?: string; gradientOffset?: number; savedColor?: SavedColor; colorId?: string; colorOffset?: number; parameters?: AnimationParameter[] }
 export interface NetworkStatus { psramSize?: number; psramFree?: number; ssid?: string; gateway?: string; dns?: string[]; connected: boolean; rssi?: number; bssid?: string; channel?: number; powerSave?: number; uptimeMs?: number; internalFree?: number; internalLargestBlock?: number; disconnectCount?: number; lastDisconnectReason?: number }
-export interface Response { animationError?: string; networkStatus?: NetworkStatus; id: number; error: string; state?: State; scripts: Script[]; script?: Script; pairingCode: string; pairingQr: string; availableBuild: number; updateChecking?: boolean; updateError?: string; nextScriptOffset?: number; wifiNetworks?: WifiNetwork[]; wifiScanning?: boolean; wifiScanError?: string; gradients?: Gradient[]; gradient?: Gradient; nextGradientOffset?: number; colors?: SavedColor[]; savedColor?: SavedColor; nextColorOffset?: number }
+export interface MemoryUsage { total: number; free: number; leds: number; animations: number; controls: number; matter: number; matterEstimated: boolean; wifi: number; wifiEstimated: boolean; bluetooth: number; bluetoothEstimated: boolean; http: number; httpEstimated: boolean; internalRam?: number; lowPowerRam?: number; psram?: number; ramCode?: number; ramStatic?: number; ramReserved?: number }
+export interface Response { memoryUsage?: MemoryUsage; animationError?: string; networkStatus?: NetworkStatus; id: number; error: string; state?: State; scripts: Script[]; script?: Script; pairingCode: string; pairingQr: string; availableBuild: number; updateChecking?: boolean; updateError?: string; nextScriptOffset?: number; wifiNetworks?: WifiNetwork[]; wifiScanning?: boolean; wifiScanError?: string; gradients?: Gradient[]; gradient?: Gradient; nextGradientOffset?: number; colors?: SavedColor[]; savedColor?: SavedColor; nextColorOffset?: number }
 
 export function encodeRequest(request: Request): Uint8Array {
   const error = RequestMessage.verify(request);

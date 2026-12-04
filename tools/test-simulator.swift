@@ -27,6 +27,9 @@ final class NoNetworkProtocol: URLProtocol {
         let client = discovery.clients[light.id]!
         precondition(client.isSimulator && client.state!.count == 60 && client.state!.supportsWhiteTemperature)
         precondition(client.state!.supportedStripTypes == SimulatorDevice.supportedStripTypes)
+        await client.refresh()
+        precondition(client.memoryUsage?.total == 528 * 1024 && client.memoryUsage?.matter == 32 * 1024)
+        precondition(client.memoryUsage?.matterEstimated == true && client.memoryUsage?.animations == 0)
         let rgbSimulator = SimulatorDevice()
         for type in ["WS2811", "WS2813", "WS2815"] {
             var config = Proto(); config.string(1, "RGB Test"); config.string(2, type); config.uint(3, 60)

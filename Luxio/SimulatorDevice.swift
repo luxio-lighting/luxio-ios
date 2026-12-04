@@ -37,6 +37,20 @@ final class SimulatorDevice {
             var color = Proto(); for (index, value) in channels.enumerated() { color.uint(index + 1, UInt64(value)) }; current.data(15, color.bytes)
         }
         var result = Proto(); result.data(3, current.bytes)
+        // Explicit demo numbers for the Memory Usage preview, not host RAM usage.
+        let leds = state.count * 38 + 240
+        let animations = state.mode == 2 ? 24 * 1024 + state.count * 6 : 0
+        let controls = 8 * 1024, matter = 32 * 1024, system = 24 * 1024, wifi = 48 * 1024, bluetooth = 24 * 1024, http = 16 * 1024, total = 256 * 1024
+        var memory = Proto(); memory.uint(1, UInt64(total))
+        memory.uint(2, UInt64(max(0, total - leds - animations - controls - matter - system - wifi - bluetooth - http)))
+        memory.uint(3, UInt64(leds)); memory.uint(4, UInt64(animations)); memory.uint(5, UInt64(controls))
+        memory.uint(6, UInt64(matter)); memory.uint(7, 1)
+        memory.uint(8, UInt64(wifi)); memory.uint(9, 1)
+        memory.uint(10, UInt64(bluetooth)); memory.uint(11, 1)
+        memory.uint(12, UInt64(http)); memory.uint(13, 1)
+        memory.uint(14, 512 * 1024); memory.uint(19, 16 * 1024)
+        memory.uint(16, 96 * 1024); memory.uint(17, 112 * 1024); memory.uint(18, 64 * 1024)
+        result.data(24, memory.bytes)
         if let animation { result.data(5, animation) }
         for color in libraries[0] ?? [] { result.data(18, color) }
         for gradient in libraries[1] ?? [] { result.data(15, gradient) }
@@ -187,6 +201,7 @@ final class SimulatorDevice {
         }
         let snapshot = try Proto.decode(snapshot.bytes)
         response.data(3, snapshot[3]!.first!)
+        if operation == 0, let memory = snapshot[24]?.first { response.data(24, memory) }
         return try Proto.decode(response.bytes)
     }
 }

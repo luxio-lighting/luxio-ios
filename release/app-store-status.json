@@ -1,7 +1,7 @@
 {
   "appId": "6828093615",
   "sku": "luxio-ios",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "appStoreState": "WAITING_FOR_REVIEW",
   "releaseType": "AFTER_APPROVAL",
   "metadataUploaded": true,
@@ -15,7 +15,7 @@
   "appStoreExport": "succeeded",
   "submissionStatus": "WAITING_FOR_REVIEW",
   "buildAttached": true,
-  "build": "65",
+  "build": "72",
   "pricing": "Free",
   "availableTerritories": 175,
   "reviewContactComplete": true,
@@ -23,14 +23,15 @@
   "contentRightsComplete": true,
   "blockers": [],
   "privacyPublished": true,
-  "versionId": "b5037477-3ec9-44f9-b1ae-0614f160478a",
-  "buildId": "0aae877d-7e91-42f1-b068-252df2f89a4c",
-  "reviewSubmissionId": "19833f6f-4aaf-40fe-ae0e-40d1e447525e",
+  "versionId": "8dafd5d6-8006-40e7-867c-164e8722b70e",
+  "buildId": "0682e761-da7c-4219-963b-d801811e4e23",
+  "reviewSubmissionId": "e284a756-fa22-40a7-8751-3e7ead795b5f",
   "binaryProcessingState": "VALID",
-  "checkedAt": "2026-11-25T21:07:15.775896+00:00",
+  "checkedAt": "2026-12-04T15:18:29.232436+00:00",
   "appleSiliconMac": {
     "available": true,
     "compatibilityVerified": true,
     "minimumOS": "macOS 14.0"
-  }
+  },
+  "reviewItemId": "ZTI4NGE3NTYtZmEyMi00MGE3LTg3NTEtM2U3ZWFkNzk1YjVmfDZ8ODk2ODg3NDU1"
 }

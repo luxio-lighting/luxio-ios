@@ -109,11 +109,38 @@ struct WifiStatus {
     let ssid: String
     let gateway: String
     let dns: [String]
+    let internalFree: Int, psramSize: Int, psramFree: Int
     init(_ fields: [Int: [Data]]) {
+        internalFree = fields.number(7); psramSize = fields.number(14); psramFree = fields.number(15)
         connected = fields.number(1) != 0
         ssid = fields.text(11)
         gateway = fields.text(12)
         dns = (fields[13] ?? []).compactMap { String(data: $0, encoding: .utf8) }.filter { !$0.isEmpty && $0 != "0.0.0.0" }
+    }
+}
+struct DeviceMemoryUsage: Equatable {
+    let total: Int, free: Int, leds: Int, animations: Int, controls: Int, matter: Int, wifi: Int, bluetooth: Int, http: Int
+    let matterEstimated: Bool, wifiEstimated: Bool, bluetoothEstimated: Bool, httpEstimated: Bool
+    var used: Int { total - free }
+    let heapTotal: Int, internalRAM: Int, lowPowerRAM: Int, psram: Int, code: Int, staticData: Int, reserved: Int
+    var hasPhysicalMemory: Bool { internalRAM > 0 }
+    var system: Int { heapTotal - free - leds - animations - controls - matter - wifi - bluetooth - http }
+    init?(_ fields: [Int: [Data]]) {
+        heapTotal = fields.number(1); free = fields.number(2)
+        internalRAM = fields.number(14); psram = fields.number(15); lowPowerRAM = fields.number(19)
+        code = fields.number(16); staticData = fields.number(17); reserved = fields.number(18)
+        total = internalRAM > 0 ? internalRAM + lowPowerRAM + psram : heapTotal
+        leds = fields.number(3); animations = fields.number(4); controls = fields.number(5)
+        matter = fields.number(6); matterEstimated = fields.number(7) != 0
+        wifi = fields.number(8); wifiEstimated = fields.number(9) != 0
+        bluetooth = fields.number(10); bluetoothEstimated = fields.number(11) != 0
+        http = fields.number(12); httpEstimated = fields.number(13) != 0
+        guard heapTotal > 0, free <= heapTotal, leds + animations + controls + matter + wifi + bluetooth + http <= heapTotal - free else { return nil }
+        if internalRAM > 0 {
+            guard heapTotal + code + staticData + reserved == total else { return nil }
+        } else {
+            guard lowPowerRAM == 0, psram == 0, code == 0, staticData == 0, reserved == 0 else { return nil }
+        }
     }
 }
 struct LightState {
@@ -134,7 +161,8 @@ struct LightState {
     var gradient: [Int: [Data]]?
     var name = "Luxio", strip = "WS2805", activeScript = ""
     var count = 60, gpio = 16, channel = 0, brightness = 180
-    var wifiEnabled = true, matterEnabled = true
+    var wifiEnabled = true, matterEnabled = true, bluetoothEnabled = true
+    var supportsBluetoothSettings = false
     var relayEnabled = false, relayInverted = false
     var relayGPIO = 0
     var supportsButton = false, buttonEnabled = false
@@ -163,6 +191,8 @@ struct LightState {
         count = config.number(3); gpio = config.number(4); channel = config.number(5)
         wifiEnabled = try config[7] == nil || config.message(7).number(1) != 0
         matterEnabled = try config[8] == nil || config.message(8).number(1) != 0
+        supportsBluetoothSettings = config[10] != nil
+        bluetoothEnabled = try config[10] == nil || config.message(10).number(1) != 0
         let relay = try config.message(6)
         relayEnabled = relay.number(1) != 0; relayGPIO = relay.number(2); relayInverted = relay.number(3) != 0
         supportsButton = config[9] != nil
@@ -189,6 +219,7 @@ struct ActionFailure: Identifiable {
 @MainActor final class LightClient: ObservableObject {
     @Published var state: LightState?
     @Published var wifiStatus: WifiStatus?
+    @Published var memoryUsage: DeviceMemoryUsage?
     @Published var error: String?
     @Published var failure: ActionFailure?
     @Published var animationError: String?
@@ -227,6 +258,7 @@ struct ActionFailure: Identifiable {
         if let simulator {
             let response = try simulator.request(operation, payload: payload)
             state = simulator.state; lastBrightness = simulator.state.brightness
+            if operation == 0 { memoryUsage = DeviceMemoryUsage(try response.message(24)) }
             if [0, 10, 31].contains(operation) { animationError = response.text(22).isEmpty ? nil : response.text(22) }
             return response
         }
@@ -305,6 +337,7 @@ struct ActionFailure: Identifiable {
             state = updated; lastAppliedId = id
             if operation == 0 {
                 wifiStatus = fields[21] == nil ? nil : WifiStatus(try fields.message(21))
+                memoryUsage = fields[24] == nil ? nil : DeviceMemoryUsage(try fields.message(24))
                 animationError = fields.text(22).isEmpty ? nil : fields.text(22)
             } else if operation == 10 || operation == 31 { animationError = nil }
             lastBrightness = updated.brightness

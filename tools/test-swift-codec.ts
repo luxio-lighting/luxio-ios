@@ -5,7 +5,7 @@ import { colorSchema, encodeResponse, decodeRequest } from '../shared/protocol/s
 mkdirSync('.sdk/swift-module-cache', { recursive: true });
 execFileSync('swiftc', ['-module-cache-path', '.sdk/swift-module-cache', 'Luxio/Protocol.swift', 'Luxio/SimulatorDevice.swift', 'tools/test-protocol.swift', '-o', '.sdk/protocol-swift-test'], { stdio: 'inherit' });
 const color = colorSchema.parse({ red: 255, warmWhite: 17, coolWhite: 129 });
-const fixture = encodeResponse({ id: 123, state: { supportedStripTypes: ['WS2811', 'WS2813', 'WS2815', 'FUTURE'], deviceId: 'a'.repeat(64), build: 12, config: { name: 'Desk 💡', stripType: 'WS2805', ledCount: 60, gpio: 16, channel: 100 }, brightness: 256, on: false, color, activeScriptId: '', mode: 1, lanIp: '192.168.1.231' } });
+const fixture = encodeResponse({ id: 123, memoryUsage: { total: 262144, free: 65536, leds: 16384, animations: 24576, controls: 8192, matter: 32768, matterEstimated: true, wifi: 49152, wifiEstimated: true, bluetooth: 24576, bluetoothEstimated: true, http: 16384, httpEstimated: true, internalRam: 524288, lowPowerRam: 16384, psram: 0, ramCode: 98304, ramStatic: 114688, ramReserved: 65536 }, state: { supportedStripTypes: ['WS2811', 'WS2813', 'WS2815', 'FUTURE'], deviceId: 'a'.repeat(64), build: 12, config: { name: 'Desk 💡', stripType: 'WS2805', ledCount: 60, gpio: 16, channel: 100 }, brightness: 256, on: false, color, activeScriptId: '', mode: 1, lanIp: '192.168.1.231' } });
 const output = execFileSync('.sdk/protocol-swift-test', [Buffer.from(fixture).toString('base64')], { encoding: 'utf8' });
 const [encoded, ...messages] = output.trim().split('\n');
 const decoded = decodeRequest(Buffer.from(encoded, 'base64'));

@@ -1,7 +1,7 @@
-Luxio now makes more room for your devices on iPad and Macs with Apple silicon.
+See how your Luxio uses its memory.
 
-• Browse your devices in a sidebar while controlling the selected Luxio alongside it.
-• Switch between devices without returning to the home screen.
-• Use the layout in portrait or landscape.
-• The color and white-temperature switch is now centered below the wheel in Color and Gradient.
-• On Mac, use the refresh button or Command-R to search for devices.
+• View a colored breakdown of memory used by Matter, Wi-Fi, Bluetooth, animations and more.
+• See the complete RAM total, including PSRAM, firmware code, static data and reserved memory.
+• Enable or disable Bluetooth in device settings.
+
+The full memory breakdown requires firmware 51. Bluetooth settings require firmware 50 or newer.

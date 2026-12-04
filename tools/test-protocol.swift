@@ -11,13 +11,13 @@ import Foundation
         precondition(decoded.number(1) == 123)
         precondition(state.name == "Desk 💡" && state.count == 60 && state.brightness == 256 && !state.on)
         precondition(state.mode == 1 && state.supportsMatter)
-        precondition(state.wifiEnabled && state.matterEnabled, "Absent feature settings default enabled")
+        precondition(state.wifiEnabled && state.matterEnabled && state.bluetoothEnabled && !state.supportsBluetoothSettings, "Absent feature settings default enabled")
         var off = Proto(); off.uint(1, 0)
         var features = Proto(); features.string(1, "Radio test"); features.string(2, "SK6812"); features.uint(3, 1024)
-        features.data(7, off.bytes); features.data(8, off.bytes)
+        features.data(7, off.bytes); features.data(8, off.bytes); features.data(10, off.bytes)
         var featureFields = try decoded.message(3); featureFields[3] = [features.bytes]
         let disabled = try LightState(featureFields)
-        precondition(!disabled.wifiEnabled && !disabled.matterEnabled && disabled.supportsMatter)
+        precondition(!disabled.wifiEnabled && !disabled.matterEnabled && !disabled.bluetoothEnabled && disabled.supportsBluetoothSettings && disabled.supportsMatter)
         precondition(disabled.supportsWhite && !disabled.supportsWhiteTemperature)
         var capability = Proto(); capability.uint(17, 1)
         var noMatter = try decoded.message(3); noMatter[17] = try Proto.decode(capability.bytes)[17]
@@ -61,6 +61,28 @@ import Foundation
         precondition(state.channels == [255, 0, 0, 0, 17, 129])
         do { _ = try Proto.decode(Data([0x1a, 0xff])); fatalError("Malformed length accepted") }
         catch { /* Expected: truncated varint must be rejected. */ }
+        let memory = DeviceMemoryUsage(try decoded.message(24))!
+        precondition(memory.total == 540672 && memory.heapTotal == 262144 && memory.free == 65536 && memory.used == 475136)
+        precondition(memory.matter == 32768 && memory.matterEstimated && memory.system == 24576)
+        precondition(memory.wifi == 49152 && memory.wifiEstimated && memory.bluetooth == 24576 && memory.bluetoothEstimated && memory.http == 16384 && memory.httpEstimated)
+        precondition(memory.hasPhysicalMemory && memory.code == 98304 && memory.staticData == 114688 && memory.reserved == 65536)
+        var legacyMemory = try decoded.message(24)
+        for field in 14...19 { legacyMemory.removeValue(forKey: field) }
+        let legacy = DeviceMemoryUsage(legacyMemory)!
+        precondition(!legacy.hasPhysicalMemory && legacy.total == 262144 && legacy.system == 24576)
+        var inconsistent = try decoded.message(24); inconsistent.removeValue(forKey: 18)
+        precondition(DeviceMemoryUsage(inconsistent) == nil)
+        var psramMemory = try decoded.message(24)
+        var psramFields = Proto(); psramFields.uint(15, 8 * 1024 * 1024); psramFields.uint(18, 65536 + 8 * 1024 * 1024)
+        for (field, bytes) in try Proto.decode(psramFields.bytes) { psramMemory[field] = bytes }
+        precondition(DeviceMemoryUsage(psramMemory)?.total == 540672 + 8 * 1024 * 1024)
+        precondition(DeviceMemoryUsage([:]) == nil)
+        var invalidMemory = Proto(); invalidMemory.uint(1, 100); invalidMemory.uint(2, 101)
+        let invalidFree = try Proto.decode(invalidMemory.bytes)
+        precondition(DeviceMemoryUsage(invalidFree) == nil)
+        invalidMemory = Proto(); invalidMemory.uint(1, 100); invalidMemory.uint(3, 60); invalidMemory.uint(6, 60)
+        let invalidSegments = try Proto.decode(invalidMemory.bytes)
+        precondition(DeviceMemoryUsage(invalidSegments) == nil)
         print("PASS: Swift decoded the TypeScript fixture and rejected malformed input")
     }
 }

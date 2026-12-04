@@ -1,18 +1,18 @@
 {
   "bundleId": "lighting.luxio",
-  "version": "1.2.1",
-  "build": "65",
-  "archive": ".sdk/releases/Luxio-1.2.1-65.xcarchive",
-  "ipa": ".sdk/releases/app-store-1.2.1-65/Luxio.ipa",
-  "ipaSHA256": "18e9b4fd229c66f641ffde85380bf63f3d594884147f9b59751624513fc9ad75",
+  "version": "1.2.2",
+  "build": "72",
+  "archive": ".sdk/releases/Luxio-1.2.2-72.xcarchive",
+  "ipa": ".sdk/releases/app-store-1.2.2-72/Luxio.ipa",
+  "ipaSHA256": "3fb3cecbe8b808a263827e9d7618929fbca95581a423fc7ef0c44cfa75aa2d3d",
   "appStoreExport": "succeeded",
   "validation": {
-    "relevantUiTests": "iPad sidebar/rotation and three iPhone navigation tests passed",
-    "macCompatibility": "Built and run on Apple silicon; discovery, sidebar, simulator color/white/gradient/animation, Settings and Command-R verified",
+    "protocolAndClientTests": "npm test passed",
+    "relevantUiTests": "Three physical-memory tests and two Bluetooth settings tests passed",
     "archive": "passed",
     "codesignVerification": "passed",
     "privacyManifestIncluded": true,
-    "ipadMarketingCapture": "Five landscape views captured successfully; all ten raw/final PNGs are 2752 \u00d7 2064"
+    "screenshots": "All 15 approved screenshot placements retained; three device-size sets"
   },
   "binaryUploaded": true,
   "reviewSubmitted": true,
@@ -22,6 +22,6 @@
     "compatibilityVerified": true,
     "minimumOS": "macOS 14.0"
   },
-  "deliveryId": "0aae877d-7e91-42f1-b068-252df2f89a4c",
-  "checkedAt": "2026-11-25T21:07:15.775896+00:00"
+  "deliveryId": "0682e761-da7c-4219-963b-d801811e4e23",
+  "checkedAt": "2026-12-04T15:18:29.232436+00:00"
 }

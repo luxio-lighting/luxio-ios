@@ -45,6 +45,14 @@ end` } });
 fixtures.set('/live/api', liveDevice);
 const settingsDevice = new Device('settings-fixture'); settingsDevice.state.config.name = 'Library test'; settingsDevice.state.build = 34;
 fixtures.set('/settings/api', settingsDevice);
+const memoryDevice = new Device('memory-fixture'); memoryDevice.state.config.name = 'Library test';
+fixtures.set('/memory/api', memoryDevice);
+const bluetoothDevice = new Device('bluetooth-fixture'); bluetoothDevice.state.config.name = 'Library test'; bluetoothDevice.state.build = 50;
+bluetoothDevice.state.config.bluetooth = { enabled: true };
+fixtures.set('/bluetooth/api', bluetoothDevice);
+const bluetoothBLEDevice = new Device('bluetooth-ble-fixture'); bluetoothBLEDevice.state.config.name = 'Library test'; bluetoothBLEDevice.state.build = 50;
+bluetoothBLEDevice.state.lanIp = '';
+fixtures.set('/bluetooth-ble/api', bluetoothBLEDevice);
 const relayDevice = new Device('relay-fixture'); relayDevice.state.config.name = 'Library test'; relayDevice.state.build = 27; relayDevice.state.config.gpio = 16;
 fixtures.set('/relay/api', relayDevice);
 const buttonDevice = new Device('button-fixture'); buttonDevice.state.config.name = 'Library test'; buttonDevice.state.build = 47;
@@ -137,6 +145,10 @@ createServer(async (request, response) => {
   const result = request.url === '/settings/api' && input.operation === 12
     ? { id: input.id, error: '', scripts: [], pairingCode: '34970112332', pairingQr: 'MT:SETTINGS-UI-FIXTURE', availableBuild: 0 }
     : (fixtures.get(request.url ?? "") ?? device).handle(input);
-  if (request.url === '/settings/api') result.networkStatus = { connected: true, ssid: 'Home Wi-Fi', gateway: '192.0.2.1', dns: ['192.0.2.1', '1.1.1.1'] };
+  if (['/bluetooth/api', '/bluetooth-ble/api'].includes(request.url ?? '') && input.operation === 3) {
+    if (!input.config?.bluetooth || input.configPreview) result.error = 'Bluetooth settings must be explicitly saved';
+  }
+  if (request.url === '/memory/api') result.memoryUsage = { total: 262144, free: 65536, leds: 16384, animations: 24576, controls: 8192, matter: 32768, matterEstimated: true, wifi: 49152, wifiEstimated: true, bluetooth: 24576, bluetoothEstimated: true, http: 16384, httpEstimated: true, internalRam: 524288, lowPowerRam: 16384, psram: 0, ramCode: 98304, ramStatic: 114688, ramReserved: 65536 };
+  if (request.url === '/settings/api') result.networkStatus = { internalFree: 31408, psramSize: 0, psramFree: 0, connected: true, ssid: 'Home Wi-Fi', gateway: '192.0.2.1', dns: ['192.0.2.1', '1.1.1.1'] };
   response.end(encodeResponse(result));
 }).listen(Number(process.env.LUXIO_UI_TEST_PORT ?? 8082), '127.0.0.1', () => console.log('Library UI fixture: 127.0.0.1:8082'));

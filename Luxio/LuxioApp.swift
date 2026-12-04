@@ -1150,6 +1150,8 @@ struct SettingsView: View {
     @State private var gpio = "16"
     @State private var wifiEnabled = true
     @State private var matterEnabled = true
+    @State private var bluetoothEnabled = true
+    @State private var confirmDisableBluetooth = false
     @State private var confirmDisableWifi = false
     @State private var relayEnabled = false
     @State private var relayGPIO = "0"
@@ -1281,6 +1283,13 @@ struct SettingsView: View {
                     if (client.state?.build ?? 0) < 34 { Text("Requires firmware build 34 or newer.") }
                 }.listRowBackground(tileColor)
                 .navigationDestination(isPresented: $configureWifi) { WifiSetupView(client: client) }
+                Section {
+                    Toggle("Enable Bluetooth", isOn: $bluetoothEnabled).accessibilityIdentifier("settings-bluetooth-enabled")
+                        .disabled(client.state?.supportsBluetoothSettings != true || saving || installing)
+                } header: { Text("Bluetooth") } footer: {
+                    Text("Changing this setting restarts Luxio. When disabled, Bluetooth discovery and control are unavailable and their memory is released. Re-enable using Wi-Fi or USB.")
+                    if client.state?.supportsBluetoothSettings != true { Text("Requires firmware build 50 or newer.") }
+                }.listRowBackground(tileColor)
                 Section("Firmware") {
                     LabeledContent("Build", value: String(client.state?.build ?? 0))
                     Button { Task {
@@ -1314,6 +1323,12 @@ struct SettingsView: View {
                 .alert("Up to Date", isPresented: $upToDate) {
                     Button("OK", role: .cancel) {}
                 } message: { Text("Your Luxio is running the latest firmware.") }
+                }
+                Section {
+                    MemoryUsageView(memory: client.memoryUsage, network: client.wifiStatus, simulator: client.isSimulator)
+                } header: { Text("Memory Usage") }
+                .listRowBackground(tileColor)
+                if !client.isSimulator {
                 if client.state?.supportsMatter != false {
                 Section {
                     Toggle("Enable Matter", isOn: $matterEnabled).accessibilityIdentifier("settings-matter-enabled")
@@ -1367,6 +1382,8 @@ struct SettingsView: View {
                             focusedField = nil
                             if !wifiEnabled && client.state?.wifiEnabled == true && !client.usingBluetooth && !client.isSimulator {
                                 confirmDisableWifi = true
+                            } else if !bluetoothEnabled && client.state?.bluetoothEnabled == true && client.usingBluetooth && !client.isSimulator {
+                                confirmDisableBluetooth = true
                             } else { saving = true }
                         } label: {
                             if saving {
@@ -1395,6 +1412,9 @@ struct SettingsView: View {
                             var button = Proto(); button.uint(1, buttonEnabled ? 1 : 0); button.uint(2, UInt64((0...61).contains(Int(buttonGPIO) ?? -1) ? Int(buttonGPIO)! : 18)); button.uint(3, UInt64(buttonPress))
                             config.data(9, button.bytes)
                         }
+                        if !client.isSimulator && client.state?.supportsBluetoothSettings == true {
+                            var bluetooth = Proto(); bluetooth.uint(1, bluetoothEnabled ? 1 : 0); config.data(10, bluetooth.bytes)
+                        }
                         var payload = Proto(); payload.data(5, config.bytes)
                         _ = try await client.request(3, payload: payload); client.error = nil; dismiss()
                     } catch { client.report(error, action: "Save settings") }
@@ -1403,7 +1423,13 @@ struct SettingsView: View {
                     Button("Disable Wi-Fi", role: .destructive) { saving = true }
                     Button("Cancel", role: .cancel) {}
                 } message: {
-                    Text("You are connected over Wi-Fi. Saving will restart Luxio and disconnect this connection and Matter. You will need Bluetooth or USB to enable Wi-Fi again.")
+                    Text(bluetoothEnabled ? "You are connected over Wi-Fi. Saving will restart Luxio and disconnect this connection and Matter. You will need Bluetooth or USB to enable Wi-Fi again." : "Saving will restart Luxio with Wi-Fi and Bluetooth disabled. Only USB control will be available to enable them again.")
+                }
+                .alert("Disable Bluetooth?", isPresented: $confirmDisableBluetooth) {
+                    Button("Disable Bluetooth", role: .destructive) { saving = true }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text(wifiEnabled ? "You are connected over Bluetooth. Saving will restart Luxio and disconnect Bluetooth. Reconnect over Wi-Fi or USB." : "Saving will restart Luxio with Wi-Fi and Bluetooth disabled. Only USB control will be available to enable them again.")
                 }
                 .interactiveDismissDisabled(saving || installing)
                 .task(id: copiedPairing) {
@@ -1417,7 +1443,7 @@ struct SettingsView: View {
             FirmwareUpdateView(client: client, build: availableBuild, installing: $installing)
         }.task {
             await client.refresh()
-            if let state = client.state { name = state.name; strip = state.strip; count = String(state.count); gpio = String(state.gpio); relayEnabled = state.relayEnabled; relayGPIO = String(state.relayGPIO); relayInverted = state.relayInverted; wifiEnabled = state.wifiEnabled; matterEnabled = state.matterEnabled; buttonEnabled = state.buttonEnabled; buttonGPIO = String(state.buttonGPIO); buttonPress = state.buttonPress }
+            if let state = client.state { name = state.name; strip = state.strip; count = String(state.count); gpio = String(state.gpio); relayEnabled = state.relayEnabled; relayGPIO = String(state.relayGPIO); relayInverted = state.relayInverted; wifiEnabled = state.wifiEnabled; matterEnabled = state.matterEnabled; bluetoothEnabled = state.bluetoothEnabled; buttonEnabled = state.buttonEnabled; buttonGPIO = String(state.buttonGPIO); buttonPress = state.buttonPress }
         }
     }
 }
